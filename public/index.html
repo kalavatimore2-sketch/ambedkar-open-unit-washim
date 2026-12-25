@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="mr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dr. B. R. Ambedkar Open Unit, Washim</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- ========== 1. Header & Language Switcher ========== -->
+  <header>
+    <div class="wrap">
+      <div class="top-utility-bar">
+        <div class="lang-switcher" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang-btn="mr">मराठी</button>
+          <button type="button" class="lang-btn" data-lang-btn="hi">हिंदी</button>
+          <button type="button" class="lang-btn" data-lang-btn="en">English</button>
+        </div>
+      </div>
+
+      <div class="brand">
+        <div class="mark" aria-hidden="true">⚜</div>
+        <div>
+          <h1 data-i18n="siteTitle">Dr. B. R. Ambedkar Open Unit, Washim</h1>
+          <p data-i18n="siteSubtitle">Open Unit • सदस्य नोंदणी आणि सामाजिक उपक्रम</p>
+        </div>
+      </div>
+
+      <nav aria-label="मुख्य नेव्हिगेशन">
+        <button type="button" class="active" data-tab="home" data-i18n="navHome">मुख्यपृष्ठ</button>
+        <button type="button" data-tab="register" data-i18n="navRegister">सदस्य नोंदणी</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========== 2. Main Content Views ========== -->
+  <main>
+    <!-- 2a. Home Tab -->
+    <section id="home" class="panel">
+      <span class="hero-eyebrow" data-i18n="heroBadge">खुले स्काऊटिंग व समाजसेवा युनिट • वाशिम</span>
+      <h2 data-i18n="heroTitle">स्वागत आहे — एकत्र शिकूया, सेवा करूया!</h2>
+      <p class="lead-copy" data-i18n="heroDesc">
+        स्काऊटिंगची पूर्वमाहिती असो वा नसो, समाजसेवा, नेतृत्व आणि विविध उपक्रमांमध्ये सहभागी होण्याची
+        इच्छा असलेल्या प्रत्येकाचे Dr. B. R. Ambedkar Open Unit, Washim मध्ये स्वागत आहे.
+      </p>
+
+      <div class="quote-box">
+        <span class="quote-title" data-i18n="mottoMain">“सेवा, शिस्त आणि मैत्री”</span>
+        <span class="small" data-i18n="mottoSub">Learn together • Serve together • Grow together</span>
+      </div>
+
+      <div class="grid">
+        <div class="stat">
+          <span data-i18n="stat1Label">सदस्य नोंदणी</span>
+          <strong data-i18n="stat1Val">ऑनलाइन अर्ज</strong>
+        </div>
+        <div class="stat">
+          <span data-i18n="stat2Label">खुला सहभाग</span>
+          <strong data-i18n="stat2Val">सर्वांसाठी संधी</strong>
+        </div>
+        <div class="stat">
+          <span data-i18n="stat3Label">सामाजिक उपक्रम</span>
+          <strong data-i18n="stat3Val">सेवा व नेतृत्व</strong>
+        </div>
+      </div>
+
+      <h3 class="section-heading" data-i18n="activitiesHeading">आमचे प्रमुख उपक्रम</h3>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <h3 data-i18n="act1Title">समाजसेवा आणि स्वच्छता</h3>
+          <p data-i18n="act1Desc">सार्वजनिक उपक्रम, पर्यावरण संवर्धन आणि स्थानिक सेवा कार्यांमध्ये सक्रिय सहभाग.</p>
+        </article>
+        <article class="feature-card">
+          <h3 data-i18n="act2Title">नेतृत्व व व्यक्तिमत्त्व विकास</h3>
+          <p data-i18n="act2Desc">संवाद कौशल्य, टीमवर्क आणि जबाबदार नागरिकत्वाची घडण करणारे प्रशिक्षण.</p>
+        </article>
+        <article class="feature-card">
+          <h3 data-i18n="act3Title">स्काऊटिंग व शिस्तबद्ध उपक्रम</h3>
+          <p data-i18n="act3Desc">नवीन शिकणाऱ्यांसाठी मार्गदर्शन, शिबिरे आणि मैदानी उपक्रमांचे आयोजन.</p>
+        </article>
+      </div>
+
+      <div class="cta-bar">
+        <span class="small" data-i18n="ctaLocation">वाशिम, महाराष्ट्र • सर्वांसाठी खुला सहभाग</span>
+        <button type="button" id="goRegisterBtn" class="cta-primary" data-i18n="ctaRegister">नोंदणी अर्ज भरा</button>
+      </div>
+    </section>
+
+    <!-- 2b. Registration Form Tab -->
+    <section id="register" class="panel hidden">
+      <h2 data-i18n="regTitle">नवीन सदस्य नोंदणी</h2>
+      <p class="small" data-i18n="regSubtitle">
+        कृपया आवश्यक ती अचूक माहिती भरा. १८ वर्षांखालील सदस्यांसाठी पालक किंवा संरक्षकांची संमती आवश्यक आहे.
+      </p>
+
+      <form id="regForm" novalidate>
+        <div class="formgrid">
+          <div>
+            <label for="nameInput" data-i18n="lblName">पूर्ण नाव *</label>
+            <input
+              id="nameInput"
+              name="name"
+              required
+              minlength="2"
+              maxlength="90"
+              data-i18n-placeholder="phName"
+              placeholder="उदा. सुरेश जाधव"
+            >
+          </div>
+          <div>
+            <label for="phoneInput" data-i18n="lblPhone">मोबाईल नंबर *</label>
+            <input
+              id="phoneInput"
+              name="phone"
+              required
+              inputmode="numeric"
+              pattern="[0-9]{10}"
+              maxlength="10"
+              data-i18n-placeholder="phPhone"
+              placeholder="१० अंकी मोबाईल नंबर"
+            >
+          </div>
+          <div>
+            <label for="agegroupSelect" data-i18n="lblAgegroup">वयोगट *</label>
+            <select id="agegroupSelect" name="agegroup" required>
+              <option value="" data-i18n="optSelect">निवडा</option>
+              <option value="१८ वर्षांखालील" data-i18n="optUnder18">१८ वर्षांखालील</option>
+              <option value="१८ वर्षे किंवा अधिक" data-i18n="opt18Plus">१८ वर्षे किंवा अधिक</option>
+            </select>
+          </div>
+          <div>
+            <label for="placeInput" data-i18n="lblPlace">शहर / गाव</label>
+            <input
+              id="placeInput"
+              name="place"
+              maxlength="100"
+              data-i18n-placeholder="phPlace"
+              placeholder="उदा. वाशिम"
+            >
+          </div>
+          <div>
+            <label for="interestSelect" data-i18n="lblInterest">सहभागाची आवड *</label>
+            <select id="interestSelect" name="interest" required>
+              <option value="" data-i18n="optSelect">निवडा</option>
+              <option value="स्वयंसेवक" data-i18n="optVolunteer">स्वयंसेवक</option>
+              <option value="कार्यक्रम सहभागी" data-i18n="optEvent">कार्यक्रम सहभागी</option>
+              <option value="स्काऊटिंग शिकण्याची इच्छा" data-i18n="optLearnScouting">स्काऊटिंग शिकण्याची इच्छा</option>
+              <option value="इतर" data-i18n="optOther">इतर</option>
+            </select>
+          </div>
+          <div>
+            <label for="trainingSelect" data-i18n="lblTraining">पूर्वी स्काऊटिंग प्रशिक्षण घेतले आहे का?</label>
+            <select id="trainingSelect" name="training">
+              <option value="नाही" data-i18n="optNo">नाही</option>
+              <option value="होय" data-i18n="optYes">होय</option>
+            </select>
+          </div>
+          <div class="full">
+            <label for="noteInput" data-i18n="lblNote">तुमच्याबद्दल थोडक्यात (ऐच्छिक)</label>
+            <textarea
+              id="noteInput"
+              name="note"
+              rows="3"
+              maxlength="500"
+              data-i18n-placeholder="phNote"
+              placeholder="तुमची आवड किंवा मागील अनुभव लिहू शकता..."
+            ></textarea>
+          </div>
+        </div>
+
+        <label class="consent-row">
+          <input id="consentCheck" type="checkbox" name="consent" required>
+          <span data-i18n="consentText">मी दिलेली माहिती योग्य असून युनिट निवड समितीद्वारे माझ्या अर्जाची तपासणी केली जाण्यास माझी संमती आहे.</span>
+        </label>
+
+        <div id="formError" class="alert alert-error hidden" role="alert"></div>
+
+        <div class="actions">
+          <button type="submit" id="submitBtn" data-i18n="submitBtn">अर्ज सबमिट करा</button>
+          <button type="button" class="secondary" id="backHomeBtn" data-i18n="backHomeBtn">मुख्यपृष्ठावर परत जा</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 2c. Confirmation Screen -->
+    <section id="thankyou" class="panel hidden" style="text-align:center;padding:34px 22px">
+      <div style="font-size:48px;color:#315b46" aria-hidden="true">✓</div>
+      <h2 style="font-size:27px;margin-bottom:6px" data-i18n="thankTitle">Thank You for Joining!</h2>
+      <h3 style="margin-bottom:10px" data-i18n="thankSubtitle">Dr. B. R. Ambedkar Open Unit, Washim</h3>
+      <div id="appRefBadge" class="ref-badge hidden"></div>
+      <p data-i18n="thankMsg1">तुमचा रजिस्ट्रेशन अर्ज यशस्वीरीत्या डेटाबेसमध्ये जतन करण्यात आला आहे.</p>
+      <p data-i18n="thankMsg2">आमच्या Open Unit मध्ये सहभागी होण्याची इच्छा दाखवल्याबद्दल मनःपूर्वक धन्यवाद!</p>
+      <p class="small" data-i18n="thankMsg3">
+        तुमची माहिती तपासल्यानंतर पुढील प्रक्रियेबाबत तुम्हाला कळवण्यात येईल. हा अर्ज प्राप्त झाल्याचा संदेश आहे;
+        अधिकृत सदस्यत्व मंजुरी युनिट तपासणीनंतर दिली जाईल.
+      </p>
+      <strong data-i18n="thankSign">— Dr. B. R. Ambedkar Open Unit, Washim</strong>
+      <div class="actions" style="justify-content:center;margin-top:22px">
+        <button type="button" id="thankHomeBtn" data-i18n="thankHomeBtn">मुख्यपृष्ठावर जा</button>
+        <button type="button" class="secondary" id="thankNewBtn" data-i18n="thankNewBtn">नवीन अर्ज भरा</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== 3. Footer ========== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong data-i18n="siteTitle">Dr. B. R. Ambedkar Open Unit, Washim</strong>
+        <div class="footer-meta" data-i18n="footerPlace">वाशिम, महाराष्ट्र</div>
+        <div class="footer-copy" data-i18n="footerRights">© २०२६ Dr. B. R. Ambedkar Open Unit, Washim. सर्व हक्क राखीव.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== 4. Client Scripts (i18n -> Page Logic) ========== -->
+  <script src="/i18n.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

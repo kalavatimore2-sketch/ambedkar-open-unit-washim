@@ -1,0 +1,17 @@
+{
+  "name": "ambedkar-open-unit-washim",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dr. B. R. Ambedkar Open Unit, Washim — Member registration portal and separated authenticated admin dashboard for Vercel + PostgreSQL",
+  "scripts": {
+    "start": "node scripts/local-server.js",
+    "dev": "node scripts/local-server.js",
+    "test": "node tests/run-tests.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  }
+}

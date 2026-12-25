@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="mr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Unit Portal — Dr. B. R. Ambedkar Open Unit, Washim</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- ========== 1. Portal Header & Language Switcher ========== -->
+  <header>
+    <div class="wrap">
+      <div class="top-utility-bar">
+        <div class="lang-switcher" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang-btn="mr">मराठी</button>
+          <button type="button" class="lang-btn" data-lang-btn="hi">हिंदी</button>
+          <button type="button" class="lang-btn" data-lang-btn="en">English</button>
+        </div>
+      </div>
+
+      <div class="header-row">
+        <div class="brand">
+          <div class="mark" aria-hidden="true">⚜</div>
+          <div>
+            <h1 data-i18n="siteTitle">Dr. B. R. Ambedkar Open Unit, Washim</h1>
+            <p data-i18n="adminHeaderSub">सुरक्षित व्यवस्थापन पोर्टल • अर्ज व सदस्य नोंदी</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <a href="/" class="btn ghost" data-i18n="viewMainSite">मुख्य वेबसाइट पहा</a>
+          <button type="button" id="logoutBtn" class="ghost hidden" data-i18n="logoutBtn">लॉगआउट</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== 2. Portal Main (Login Gate & Dashboard) ========== -->
+  <main>
+    <!-- Login Screen -->
+    <section id="loginGate" class="panel auth-card">
+      <h2 data-i18n="loginTitle">पोर्टल लॉगिन</h2>
+      <p class="small" data-i18n="loginSubtitle">सदस्य अर्ज तपासण्यासाठी अधिकृत Username आणि Password प्रविष्ट करा.</p>
+
+      <form id="loginForm" novalidate>
+        <label for="loginUsername" data-i18n="lblUsername">Username</label>
+        <input
+          id="loginUsername"
+          name="username"
+          type="text"
+          autocomplete="username"
+          required
+          data-i18n-placeholder="phUsername"
+          placeholder="Username प्रविष्ट करा"
+        >
+
+        <label for="loginPassword" data-i18n="lblPassword">Password</label>
+        <div class="pw-wrap">
+          <input
+            id="loginPassword"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+            data-i18n-placeholder="phPassword"
+            placeholder="Password प्रविष्ट करा"
+          >
+          <button type="button" id="togglePwBtn" class="pw-toggle" data-i18n="showPw">दाखवा</button>
+        </div>
+
+        <div id="loginError" class="alert alert-error hidden" role="alert"></div>
+
+        <div class="actions" style="margin-top:18px;margin-bottom:0">
+          <button type="submit" id="loginSubmitBtn" style="width:100%" data-i18n="loginBtn">लॉगिन करा</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Authenticated Dashboard -->
+    <section id="dashboardView" class="panel hidden">
+      <div class="toolbar" style="margin-top:0">
+        <div>
+          <h2 style="margin-bottom:4px" data-i18n="dashTitle">सदस्य अर्ज डॅशबोर्ड</h2>
+          <div class="small">
+            <span data-i18n="loggedInAs">लॉगिन:</span>
+            <strong id="adminUserLabel">-</strong>
+          </div>
+        </div>
+        <div id="storageBadge" class="storage-badge" data-i18n="storageChecking">डेटाबेस तपासत आहे...</div>
+      </div>
+
+      <div class="grid">
+        <div class="stat"><span data-i18n="dashTotal">एकूण अर्ज</span><strong id="totalCount">0</strong></div>
+        <div class="stat"><span data-i18n="dashApproved">मंजूर सदस्य</span><strong id="approvedCount">0</strong></div>
+        <div class="stat"><span data-i18n="dashPending">प्रलंबित अर्ज</span><strong id="pendingCount">0</strong></div>
+        <div class="stat"><span data-i18n="dashRejected">नाकारलेले अर्ज</span><strong id="rejectedCount">0</strong></div>
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar-filters">
+          <input
+            id="searchInput"
+            type="search"
+            data-i18n-placeholder="phSearch"
+            placeholder="नाव, मोबाईल किंवा गाव शोधा..."
+            aria-label="Search applications"
+          >
+          <select id="statusFilter" aria-label="Filter by status">
+            <option value="" data-i18n="filterAll">सर्व स्थिती</option>
+            <option value="प्रलंबित" data-i18n="statusPending">प्रलंबित</option>
+            <option value="मंजूर" data-i18n="statusApproved">मंजूर</option>
+            <option value="नाकारले" data-i18n="statusRejected">नाकारले</option>
+          </select>
+        </div>
+        <div class="actions" style="margin:0">
+          <button type="button" class="secondary" id="refreshBtn" data-i18n="refreshBtn">रिफ्रेश</button>
+          <button type="button" class="secondary" id="exportCsvBtn" data-i18n="exportCsvBtn">CSV यादी डाउनलोड</button>
+          <button type="button" class="danger" id="clearAllBtn" data-i18n="clearAllBtn">सर्व नोंदी हटवा</button>
+        </div>
+      </div>
+
+      <div id="dashMessage" class="alert alert-info hidden" role="status"></div>
+      <div id="dashError" class="alert alert-error hidden" role="alert"></div>
+
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="thId">क्र.</th>
+              <th data-i18n="thName">नाव</th>
+              <th data-i18n="thPhone">मोबाईल</th>
+              <th data-i18n="thAge">वयोगट</th>
+              <th data-i18n="thPlace">शहर / गाव</th>
+              <th data-i18n="thInterest">आवड</th>
+              <th data-i18n="thTraining">प्रशिक्षण</th>
+              <th data-i18n="thDate">नोंदणी दिनांक</th>
+              <th data-i18n="thStatus">स्थिती</th>
+              <th data-i18n="thActions">कृती</th>
+            </tr>
+          </thead>
+          <tbody id="rowsBody">
+            <tr>
+              <td colspan="10" data-i18n="loadingRows">माहिती लोड होत आहे...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== 3. Edit Application Modal ========== -->
+  <div id="editModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="modal-card">
+      <h3 id="editModalTitle" data-i18n="editModalTitle">अर्ज माहिती बदला</h3>
+      <form id="editForm" novalidate>
+        <input type="hidden" id="editId">
+        <div class="formgrid">
+          <div>
+            <label for="editName" data-i18n="lblName">पूर्ण नाव *</label>
+            <input id="editName" required maxlength="90">
+          </div>
+          <div>
+            <label for="editPhone" data-i18n="lblPhone">मोबाईल नंबर *</label>
+            <input id="editPhone" required maxlength="10" pattern="[0-9]{10}">
+          </div>
+          <div>
+            <label for="editAgegroup" data-i18n="lblAgegroup">वयोगट *</label>
+            <select id="editAgegroup">
+              <option value="१८ वर्षांखालील" data-i18n="optUnder18">१८ वर्षांखालील</option>
+              <option value="१८ वर्षे किंवा अधिक" data-i18n="opt18Plus">१८ वर्षे किंवा अधिक</option>
+            </select>
+          </div>
+          <div>
+            <label for="editPlace" data-i18n="lblPlace">शहर / गाव</label>
+            <input id="editPlace" maxlength="100">
+          </div>
+          <div>
+            <label for="editInterest" data-i18n="lblInterest">सहभागाची आवड *</label>
+            <select id="editInterest">
+              <option value="स्वयंसेवक" data-i18n="optVolunteer">स्वयंसेवक</option>
+              <option value="कार्यक्रम सहभागी" data-i18n="optEvent">कार्यक्रम सहभागी</option>
+              <option value="स्काऊटिंग शिकण्याची इच्छा" data-i18n="optLearnScouting">स्काऊटिंग शिकण्याची इच्छा</option>
+              <option value="इतर" data-i18n="optOther">इतर</option>
+            </select>
+          </div>
+          <div>
+            <label for="editTraining" data-i18n="lblTraining">स्काऊटिंग प्रशिक्षण</label>
+            <select id="editTraining">
+              <option value="नाही" data-i18n="optNo">नाही</option>
+              <option value="होय" data-i18n="optYes">होय</option>
+            </select>
+          </div>
+          <div class="full">
+            <label for="editStatus" data-i18n="lblEditStatus">स्थिती</label>
+            <select id="editStatus">
+              <option value="प्रलंबित" data-i18n="statusPending">प्रलंबित</option>
+              <option value="मंजूर" data-i18n="statusApproved">मंजूर</option>
+              <option value="नाकारले" data-i18n="statusRejected">नाकारले</option>
+            </select>
+          </div>
+          <div class="full">
+            <label for="editNote" data-i18n="lblEditNote">टीप / माहिती</label>
+            <textarea id="editNote" rows="3" maxlength="500"></textarea>
+          </div>
+        </div>
+        <div id="editError" class="alert alert-error hidden" role="alert"></div>
+        <div class="actions" style="justify-content:flex-end;margin-bottom:0">
+          <button type="button" class="secondary" id="cancelEditBtn" data-i18n="cancelBtn">रद्द करा</button>
+          <button type="submit" id="saveEditBtn" data-i18n="saveEditBtn">बदल जतन करा</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========== 4. Footer & Scripts ========== -->
+  <footer class="portal-footer">
+    <strong data-i18n="siteTitle">Dr. B. R. Ambedkar Open Unit, Washim</strong><br>
+    <span data-i18n="footerRights">© २०२६ Dr. B. R. Ambedkar Open Unit, Washim. सर्व हक्क राखीव.</span>
+  </footer>
+
+  <script src="/i18n.js"></script>
+  <script src="/admin.js"></script>
+</body>
+</html>
